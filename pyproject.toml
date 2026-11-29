@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsm-monitor"
+version = "0.5.0"
+description = "Live & file-based GSM decoder with optional Qt GUI"
+requires-python = ">=3.8"
+# System packages required (install via apt, not pip):
+#   python3-gnuradio gr-gsm gr-osmosdr python3-pyqt5 python3-gr-qtgui
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PyQt5"]
+
+[project.scripts]
+gsm-monitor = "gsm_monitor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gsm_monitor*"]
